@@ -22,11 +22,10 @@ import java.nio.charset.StandardCharsets;
 
 import net.automatalib.alphabet.Alphabet;
 import net.automatalib.common.util.IOUtil;
-import net.automatalib.ts.simple.SimpleTS;
 
 /**
  * A refinement of the {@link ModelSerializer} interface for arbitrary models that can react to inputs. Introduces a new
- * type variable for the input symbol type and limits the model type to {@link SimpleTS}s.
+ * type variable for the input symbol type.
  *
  * @param <I>
  *         the type of input symbols
