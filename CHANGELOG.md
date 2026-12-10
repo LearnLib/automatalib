@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 [Full changelog](https://github.com/LearnLib/automatalib/compare/automatalib-13.0.0...HEAD)
 
+### Added
+
+* Added the `automata-serialization-json` module for (de-)serializing various automaton types to JSON.
+
 ### Changed
 
 * `NearLinearEquivalenceTest` no longer supports the `ignoreUndefinedTransitions` option. The flag is incompatible with the underlying algorithm and the previous implementation may have missed separating words iff the flag was set to `true`.
