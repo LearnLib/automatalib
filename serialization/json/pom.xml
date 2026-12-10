@@ -51,6 +51,12 @@ limitations under the License.
             <groupId>io.avaje</groupId>
             <artifactId>avaje-jsonb</artifactId>
             <version>${avaje-jsonb.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>io.avaje</groupId>
+                    <artifactId>avaje-jsonb-inject-plugin</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>io.avaje</groupId>
