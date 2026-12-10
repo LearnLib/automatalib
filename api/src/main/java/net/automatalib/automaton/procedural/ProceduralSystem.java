@@ -73,7 +73,7 @@ interface ProceduralSystem<I, M extends UniversalDeterministicAutomaton<?, I, ?,
      *
      * @return the (constrained) procedural inputs
      */
-    Collection<I> getProceduralInputs(Collection<I> constraints);
+    Collection<I> getProceduralInputs(Collection<? extends I> constraints);
 
     /**
      * Returns the initial procedure (represented via its {@link ProceduralInputAlphabet#getCallAlphabet() call symbol})

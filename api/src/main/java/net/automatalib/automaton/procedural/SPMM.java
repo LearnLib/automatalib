@@ -79,7 +79,7 @@ public interface SPMM<S, I, T, O> extends ProceduralSystem<I, MealyMachine<?, I,
     }
 
     @Override
-    default Collection<I> getProceduralInputs(Collection<I> constraints) {
+    default Collection<I> getProceduralInputs(Collection<? extends I> constraints) {
         final ProceduralInputAlphabet<I> alphabet = getInputAlphabet();
         final Map<I, MealyMachine<?, I, ?, O>> procedures = getProcedures();
 

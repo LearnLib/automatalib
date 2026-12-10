@@ -45,7 +45,7 @@ public interface SBA<S, I>
     }
 
     @Override
-    default Collection<I> getProceduralInputs(Collection<I> constraints) {
+    default Collection<I> getProceduralInputs(Collection<? extends I> constraints) {
         final ProceduralInputAlphabet<I> alphabet = getInputAlphabet();
         final Map<I, DFA<?, I>> procedures = getProcedures();
 
