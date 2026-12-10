@@ -67,6 +67,9 @@ limitations under the License.
                             <exclude>net/automatalib/serialization/dot/Token.class</exclude>
                             <exclude>net/automatalib/serialization/dot/TokenMgrError.class</exclude>
 
+                            <!-- generated JSON adapters -->
+                            <exclude>net/automatalib/serialization/json/**/*JsonAdapter.class</exclude>
+
                             <!-- generated parser for Mata serialization -->
                             <exclude>net/automatalib/serialization/mata/parser/ExplicitMataParser*.class</exclude>
                             <exclude>net/automatalib/serialization/mata/parser/ParseException.class</exclude>
