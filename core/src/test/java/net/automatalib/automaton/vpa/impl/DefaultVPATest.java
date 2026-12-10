@@ -204,4 +204,24 @@ public class DefaultVPATest {
             }
         }
     }
+
+    @Test
+    public void testCreators() {
+        final var internalAlphabet = Alphabets.characters('a', 'c');
+        final var callAlphabet = Alphabets.characters('A', 'C');
+        final var returnAlphabet = Alphabets.characters('X', 'Z');
+        final var alphabet = new DefaultVPAlphabet<>(internalAlphabet, callAlphabet, returnAlphabet);
+
+        final var creator = new DefaultOneSEVPA.Creator<Character>();
+
+        Assert.assertThrows(IllegalArgumentException.class, () -> creator.createAutomaton(internalAlphabet));
+        Assert.assertThrows(IllegalArgumentException.class, () -> creator.createAutomaton(internalAlphabet, 10));
+
+        final var vpa = creator.createAutomaton(alphabet);
+
+        // check that the instance is actually usable
+        final var init = vpa.addInitialState(true);
+        vpa.setAccepting(init, false);
+        Assert.assertFalse(vpa.getStateProperty(init));
+    }
 }

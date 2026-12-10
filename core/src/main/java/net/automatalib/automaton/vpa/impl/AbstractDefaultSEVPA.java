@@ -16,9 +16,11 @@
 package net.automatalib.automaton.vpa.impl;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import net.automatalib.alphabet.VPAlphabet;
+import net.automatalib.automaton.vpa.MutableSEVPA;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
@@ -27,7 +29,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * @param <I>
  *         input symbol type
  */
-public abstract class AbstractDefaultSEVPA<I> extends AbstractSEVPA<Location, I> {
+public abstract class AbstractDefaultSEVPA<I> extends AbstractSEVPA<Location, I> implements MutableSEVPA<Location, I> {
 
     protected static final int DEFAULT_SIZE = 10;
 
@@ -39,12 +41,7 @@ public abstract class AbstractDefaultSEVPA<I> extends AbstractSEVPA<Location, I>
         this.locations = new ArrayList<>(capacity);
     }
 
-    public Location addInitialState(boolean accepting) {
-        final Location loc = addState(accepting);
-        setInitialState(loc);
-        return loc;
-    }
-
+    @Override
     public Location addState(boolean accepting) {
         final Location loc = new Location(alphabet, locations.size(), accepting);
         locations.add(loc);
@@ -63,7 +60,7 @@ public abstract class AbstractDefaultSEVPA<I> extends AbstractSEVPA<Location, I>
 
     @Override
     public List<Location> getStates() {
-        return locations;
+        return Collections.unmodifiableList(locations);
     }
 
     @Override
@@ -72,11 +69,17 @@ public abstract class AbstractDefaultSEVPA<I> extends AbstractSEVPA<Location, I>
     }
 
     @Override
-    public Location getInternalSuccessor(Location loc, I intSym) {
+    public void setAccepting(Location state, boolean accepting) {
+        state.setAccepting(accepting);
+    }
+
+    @Override
+    public @Nullable Location getInternalSuccessor(Location loc, I intSym) {
         return loc.getInternalSuccessor(alphabet.getInternalSymbolIndex(intSym));
     }
 
-    public void setInternalSuccessor(Location loc, I intSym, Location succ) {
+    @Override
+    public void setInternalSuccessor(Location loc, I intSym, @Nullable Location succ) {
         loc.setInternalSuccessor(alphabet.getInternalSymbolIndex(intSym), succ);
     }
 
@@ -85,7 +88,8 @@ public abstract class AbstractDefaultSEVPA<I> extends AbstractSEVPA<Location, I>
         return loc.getReturnSuccessor(alphabet.getReturnSymbolIndex(retSym), stackSym);
     }
 
-    public void setReturnSuccessor(Location loc, I retSym, int stackSym, Location succ) {
+    @Override
+    public void setReturnSuccessor(Location loc, I retSym, int stackSym, @Nullable Location succ) {
         loc.setReturnSuccessor(alphabet.getReturnSymbolIndex(retSym), stackSym, succ);
     }
 
@@ -94,6 +98,7 @@ public abstract class AbstractDefaultSEVPA<I> extends AbstractSEVPA<Location, I>
         return initLoc;
     }
 
+    @Override
     public void setInitialState(Location loc) {
         this.initLoc = loc;
     }

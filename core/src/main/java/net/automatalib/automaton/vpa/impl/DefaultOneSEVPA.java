@@ -15,8 +15,10 @@
  */
 package net.automatalib.automaton.vpa.impl;
 
+import net.automatalib.alphabet.Alphabet;
 import net.automatalib.alphabet.VPAlphabet;
-import net.automatalib.automaton.vpa.OneSEVPA;
+import net.automatalib.automaton.AutomatonCreator;
+import net.automatalib.automaton.vpa.MutableOneSEVPA;
 
 /**
  * Default implementation for 1-SEVPAs.
@@ -24,7 +26,7 @@ import net.automatalib.automaton.vpa.OneSEVPA;
  * @param <I>
  *         input symbol type
  */
-public class DefaultOneSEVPA<I> extends AbstractDefaultSEVPA<I> implements OneSEVPA<Location, I> {
+public class DefaultOneSEVPA<I> extends AbstractDefaultSEVPA<I> implements MutableOneSEVPA<Location, I> {
 
     public DefaultOneSEVPA(VPAlphabet<I> alphabet) {
         this(alphabet, DEFAULT_SIZE);
@@ -34,4 +36,20 @@ public class DefaultOneSEVPA<I> extends AbstractDefaultSEVPA<I> implements OneSE
         super(alphabet, capacity);
     }
 
+    public static class Creator<I> implements AutomatonCreator<DefaultOneSEVPA<I>, I> {
+
+        @Override
+        public DefaultOneSEVPA<I> createAutomaton(Alphabet<I> alphabet) {
+            return createAutomaton(alphabet, DEFAULT_SIZE);
+        }
+
+        @Override
+        public DefaultOneSEVPA<I> createAutomaton(Alphabet<I> alphabet, int numStatesHint) {
+            if (alphabet instanceof VPAlphabet<I> vpAlphabet) {
+                return new DefaultOneSEVPA<>(vpAlphabet, numStatesHint);
+            }
+
+            throw new IllegalArgumentException("Provided alphabet is not a VPAlphabet");
+        }
+    }
 }

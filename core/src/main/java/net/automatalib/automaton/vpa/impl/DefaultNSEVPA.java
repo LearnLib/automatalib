@@ -19,6 +19,7 @@ import java.util.Objects;
 
 import net.automatalib.alphabet.VPAlphabet;
 import net.automatalib.common.util.array.ArrayStorage;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
  * Default implementation for n-SEVPAs.
@@ -61,22 +62,26 @@ public class DefaultNSEVPA<I> extends AbstractDefaultSEVPA<I> {
     }
 
     @Override
-    public void setInternalSuccessor(Location loc, I intSym, Location succ) {
-        final I srcModule = this.moduleMapping.get(loc.getIndex());
-        final I tgtModule = this.moduleMapping.get(succ.getIndex());
-        if (!Objects.equals(srcModule, tgtModule)) {
-            throw new IllegalArgumentException("Cannot set internal success across different modules");
+    public void setInternalSuccessor(Location loc, I intSym, @Nullable Location succ) {
+        if (succ != null) {
+            final I srcModule = this.moduleMapping.get(loc.getIndex());
+            final I tgtModule = this.moduleMapping.get(succ.getIndex());
+            if (!Objects.equals(srcModule, tgtModule)) {
+                throw new IllegalArgumentException("Cannot set internal success across different modules");
+            }
         }
         super.setInternalSuccessor(loc, intSym, succ);
     }
 
     @Override
-    public void setReturnSuccessor(Location loc, I retSym, int stackSym, Location succ) {
-        final Location callLoc = super.getStackLoc(stackSym);
-        final I srcModule = this.moduleMapping.get(callLoc.getIndex());
-        final I tgtModule = this.moduleMapping.get(succ.getIndex());
-        if (!Objects.equals(srcModule, tgtModule)) {
-            throw new IllegalArgumentException("Must return to the module that was called");
+    public void setReturnSuccessor(Location loc, I retSym, int stackSym, @Nullable Location succ) {
+        if (succ != null) {
+            final Location callLoc = super.getStackLoc(stackSym);
+            final I srcModule = this.moduleMapping.get(callLoc.getIndex());
+            final I tgtModule = this.moduleMapping.get(succ.getIndex());
+            if (!Objects.equals(srcModule, tgtModule)) {
+                throw new IllegalArgumentException("Must return to the module that was called");
+            }
         }
         super.setReturnSuccessor(loc, retSym, stackSym, succ);
     }
@@ -84,5 +89,11 @@ public class DefaultNSEVPA<I> extends AbstractDefaultSEVPA<I> {
     @Override
     public Location getModuleEntry(I callSym) {
         return this.moduleEntries[alphabet.getCallSymbolIndex(callSym)];
+    }
+
+    @Override
+    public void setModuleEntry(I callSymbol, Location loc) {
+        this.moduleEntries[alphabet.getCallSymbolIndex(callSymbol)] = loc;
+
     }
 }

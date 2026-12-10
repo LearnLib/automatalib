@@ -24,8 +24,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  */
 public class Location {
 
-    private final Location[] intSuccessors;
-    private final ArrayStorage<ArrayStorage<Location>> returnSuccessors;
+    private final @Nullable Location[] intSuccessors;
+    private final ArrayStorage<@Nullable ArrayStorage<@Nullable Location>> returnSuccessors;
     private final int index;
     private boolean accepting;
 
@@ -49,15 +49,15 @@ public class Location {
     }
 
     public @Nullable Location getReturnSuccessor(int retSymId, int stackSym) {
-        final ArrayStorage<Location> succList = returnSuccessors.get(retSymId);
+        final ArrayStorage<@Nullable Location> succList = returnSuccessors.get(retSymId);
         if (succList != null && stackSym < succList.size()) {
             return succList.get(stackSym);
         }
         return null;
     }
 
-    public void setReturnSuccessor(int retSymId, int stackSym, Location succ) {
-        ArrayStorage<Location> succList = returnSuccessors.get(retSymId);
+    public void setReturnSuccessor(int retSymId, int stackSym, @Nullable Location succ) {
+        ArrayStorage<@Nullable Location> succList = returnSuccessors.get(retSymId);
         if (succList == null) {
             succList = new ArrayStorage<>(stackSym + 1);
             returnSuccessors.set(retSymId, succList);
@@ -66,11 +66,11 @@ public class Location {
         succList.set(stackSym, succ);
     }
 
-    public Location getInternalSuccessor(int intSymId) {
+    public @Nullable Location getInternalSuccessor(int intSymId) {
         return intSuccessors[intSymId];
     }
 
-    public void setInternalSuccessor(int intSymId, Location succ) {
+    public void setInternalSuccessor(int intSymId, @Nullable Location succ) {
         intSuccessors[intSymId] = succ;
     }
 

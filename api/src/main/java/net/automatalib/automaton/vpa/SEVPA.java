@@ -46,6 +46,10 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * can be accessed deterministically. As a result, its <em>states</em> act more like locations than actual states. A
  * (deterministic, infinite-state) semantics view can be obtained via the {@link #getSemantics()} method.
  * <p>
+ * Also, this implementation does not model an explicit alphabet of stack symbols. Instead, the finest alphabet possible
+ * (a separate symbol for each location and call symbol) is encoded via integers. These can be transformed using
+ * {@link #encodeStackSym(Object, Object)}.
+ * <p>
  * For convenience, this type also implements {@link SuffixOutput} which delegates computation directly to its
  * {@link DeterministicSemantics semantics}.
  *
