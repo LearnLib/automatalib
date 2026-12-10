@@ -65,6 +65,13 @@ limitations under the License.
             <Class name="net.automatalib.serialization.etf.writer.DFA2ETFWriter"/>
             <Class name="net.automatalib.serialization.etf.writer.Mealy2ETFWriterAlternating"/>
             <Class name="net.automatalib.serialization.etf.writer.Mealy2ETFWriterIO"/>
+            <Class name="net.automatalib.serialization.json.DFASerializationProvider"/>
+            <Class name="net.automatalib.serialization.json.MealySerializationProvider"/>
+            <Class name="net.automatalib.serialization.json.NFASerializationProvider"/>
+            <Class name="net.automatalib.serialization.json.OneSEVPASerializationProvider"/>
+            <Class name="net.automatalib.serialization.json.SBASerializationProvider"/>
+            <Class name="net.automatalib.serialization.json.SPASerializationProvider"/>
+            <Class name="net.automatalib.serialization.json.SPMMSerializationProvider"/>
             <Class name="net.automatalib.serialization.learnlibv2.LearnLibV2Serialization"/>
         </Or>
     </Match>

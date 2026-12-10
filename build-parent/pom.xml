@@ -253,6 +253,7 @@ limitations under the License.
                                         <annotationProcessor>org.checkerframework.checker.nullness.NullnessChecker</annotationProcessor>
                                         <!-- by having to explicitly list the CF checkers, we also need to list otherwise automatically picked-up processors -->
                                         <annotationProcessor>de.learnlib.tooling.processor.edsl.EDSLProcessor</annotationProcessor>
+                                        <annotationProcessor>io.avaje.jsonb.generator.JsonbProcessor</annotationProcessor>
                                     </annotationProcessors>
                                     <compilerArgs>
                                         <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED</arg>
@@ -267,6 +268,7 @@ limitations under the License.
                                         <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED</arg>
                                         <arg>-AskipDefs=^net.automatalib.serialization.taf.parser.(Internal.*|Token.*|SimpleCharStream)|\
                                                         ^net.automatalib.serialization.dot.(Internal.*|Token.*|SimpleCharStream)|\
+                                                        ^net.automatalib.serialization.json.model.*JsonAdapter|\
                                                         ^net.automatalib.serialization.mata.parser.(Explicit.*|Token.*|SimpleCharStream)|\
                                                         ^net.automatalib.modelchecker.ltsmin.(Internal.*|Token.*|SimpleCharStream)|\
                                                         ^net.automatalib.modelchecker.m3c.formula.parser.(Internal.*|Token.*|SimpleCharStream)|\

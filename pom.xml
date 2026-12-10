@@ -219,6 +219,7 @@ limitations under the License.
         <jar-plugin.version>3.5.0</jar-plugin.version>
         <javacc-plugin.version>3.2.0</javacc-plugin.version>
         <javadoc-plugin.version>3.12.0</javadoc-plugin.version>
+        <jsonschema-plugin.version>5.0.0</jsonschema-plugin.version>
         <lifecycle-mapping.version>1.0.0</lifecycle-mapping.version>
         <pmd-plugin.version>3.28.0</pmd-plugin.version>
         <release-plugin.version>3.3.1</release-plugin.version>
@@ -233,6 +234,7 @@ limitations under the License.
         <!-- dependency versions -->
         <addlib.version>4.0.1</addlib.version>
         <assertj.version>3.17.1</assertj.version>
+        <avaje-jsonb.version>3.17</avaje-jsonb.version>
         <brics-automaton.version>1.12-4</brics-automaton.version>
         <build-tools.version>0.1.1</build-tools.version>
         <cacio.version>1.18</cacio.version>
@@ -423,6 +425,11 @@ limitations under the License.
             <dependency>
                 <groupId>net.automatalib</groupId>
                 <artifactId>automata-serialization-fsm</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>net.automatalib</groupId>
+                <artifactId>automata-serialization-json</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
@@ -819,6 +826,11 @@ limitations under the License.
                                 <version>${build-tools.version}</version>
                             </path>
                             <path>
+                                <groupId>io.avaje</groupId>
+                                <artifactId>avaje-jsonb-generator</artifactId>
+                                <version>${avaje-jsonb.version}</version>
+                            </path>
+                            <path>
                                 <groupId>org.kohsuke.metainf-services</groupId>
                                 <artifactId>metainf-services</artifactId>
                                 <version>${metainf-services.version}</version>
@@ -850,6 +862,11 @@ limitations under the License.
                     <groupId>org.codehaus.mojo</groupId>
                     <artifactId>tidy-maven-plugin</artifactId>
                     <version>${tidy-pom.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>com.github.victools</groupId>
+                    <artifactId>jsonschema-maven-plugin</artifactId>
+                    <version>${jsonschema-plugin.version}</version>
                 </plugin>
             </plugins>
         </pluginManagement>

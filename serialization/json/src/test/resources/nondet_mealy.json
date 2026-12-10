@@ -1,0 +1,19 @@
+{
+  "inputs" : {
+    "symbols" : [ "a" ]
+  },
+  "structure" : {
+    "initial" : "0",
+    "transitions" : [ {
+      "src" : "0",
+      "in" : "a",
+      "out" : "x",
+      "tgt" : "0"
+    }, {
+      "src" : "0",
+      "in" : "a",
+      "out" : "x",
+      "tgt" : "1"
+    } ]
+  }
+}

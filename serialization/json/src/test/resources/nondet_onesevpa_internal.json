@@ -1,0 +1,43 @@
+{
+  "inputs" : {
+    "internalSymbols" : [ "a" ],
+    "callSymbols" : [ "A" ],
+    "returnSymbols" : [ "X" ]
+  },
+  "initial" : "0",
+  "accepting" : [ "0" ],
+  "internalTransitions" : [ {
+    "src" : "0",
+    "in" : "a",
+    "tgt" : "0"
+  }, {
+    "src" : "0",
+    "in" : "a",
+    "tgt" : "1"
+  } ],
+  "returnTransitions" : [ {
+    "src" : "0",
+    "in" : "X",
+    "callLoc" : "0",
+    "callSym" : "A",
+    "tgt" : "0"
+  }, {
+    "src" : "0",
+    "in" : "X",
+    "callLoc" : "1",
+    "callSym" : "A",
+    "tgt" : "1"
+  }, {
+    "src" : "1",
+    "in" : "X",
+    "callLoc" : "0",
+    "callSym" : "A",
+    "tgt" : "1"
+  }, {
+    "src" : "1",
+    "in" : "X",
+    "callLoc" : "1",
+    "callSym" : "A",
+    "tgt" : "0"
+  } ]
+}

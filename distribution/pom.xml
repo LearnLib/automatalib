@@ -125,6 +125,11 @@ limitations under the License.
 
         <dependency>
             <groupId>net.automatalib</groupId>
+            <artifactId>automata-serialization-json</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>net.automatalib</groupId>
             <artifactId>automata-serialization-learnlibv2</artifactId>
         </dependency>
 
@@ -323,6 +328,13 @@ limitations under the License.
                 <dependency>
                     <groupId>net.automatalib</groupId>
                     <artifactId>automata-serialization-fsm</artifactId>
+                    <version>${project.version}</version>
+                    <classifier>sources</classifier>
+                </dependency>
+
+                <dependency>
+                    <groupId>net.automatalib</groupId>
+                    <artifactId>automata-serialization-json</artifactId>
                     <version>${project.version}</version>
                     <classifier>sources</classifier>
                 </dependency>

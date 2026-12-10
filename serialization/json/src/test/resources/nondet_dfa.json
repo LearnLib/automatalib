@@ -1,0 +1,18 @@
+{
+  "inputs" : {
+    "symbols" : [ "a" ]
+  },
+  "structure" : {
+    "initial" : "0",
+    "accepting" : [ "0" ],
+    "transitions" : [ {
+      "src" : "0",
+      "in" : "a",
+      "tgt" : "0"
+    }, {
+      "src" : "0",
+      "in" : "a",
+      "tgt" : "1"
+    } ]
+  }
+}
