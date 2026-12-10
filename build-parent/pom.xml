@@ -69,7 +69,7 @@ limitations under the License.
 
                             <!-- generated JSON adapters -->
                             <exclude>net/automatalib/serialization/json/**/*JsonAdapter.class</exclude>
-                            <exclude>net/automatalib/serialization/json/model/jsonb/GeneratedJsonComponent</exclude>
+                            <exclude>net/automatalib/serialization/json/model/jsonb/GeneratedJsonComponent.class</exclude>
 
                             <!-- generated parser for Mata serialization -->
                             <exclude>net/automatalib/serialization/mata/parser/ExplicitMataParser*.class</exclude>
