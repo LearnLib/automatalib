@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
-* Added the `automata-serialization-json` module for (de-)serializing various automaton types to JSON.
+* Added the `automata-serialization-json` module for (de-)serializing various automaton types from/to JSON.
 
 ### Changed
 
