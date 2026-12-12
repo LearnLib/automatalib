@@ -20,15 +20,18 @@ package net.automatalib.common.util;
  */
 public final class HashUtil {
 
-    private static final double DEFAULT_LOADFACTOR = 0.75d;
+    /**
+     * A load factor of 0.75.
+     */
+    public static final float DEFAULT_LOAD_FACTOR = 0.75f;
 
     private HashUtil() {
         // prevent instantiation
     }
 
     /**
-     * Computes the capacity of a hash structure for given number of expected elements. This methods calls
-     * {@link #capacity(int, double)} using {@code 0.75f} as default load factor.
+     * Computes the capacity of a hash structure for given number of expected elements. This method calls
+     * {@link #capacity(int, float)} using {@link #DEFAULT_LOAD_FACTOR} as default load factor.
      *
      * @param expectedSize
      *         the number of expected elements
@@ -36,11 +39,11 @@ public final class HashUtil {
      * @return the required capacity of the data structure.
      */
     public static int capacity(int expectedSize) {
-        return capacity(expectedSize, DEFAULT_LOADFACTOR);
+        return capacity(expectedSize, DEFAULT_LOAD_FACTOR);
     }
 
     /**
-     * Computes the capacity of a hash structure for given number of expected elements. This methods essentially
+     * Computes the capacity of a hash structure for given number of expected elements. This method essentially
      * backports the <a
      * href="https://github.com/openjdk/jdk/blob/jdk-19-ga/src/java.base/share/classes/java/util/HashMap.java#L2563">calculateHashMapCapacity(int)</a>
      * call from newer JDKs.
@@ -52,7 +55,7 @@ public final class HashUtil {
      *
      * @return the required capacity of the data structure.
      */
-    public static int capacity(int expectedSize, double loadFactor) {
+    public static int capacity(int expectedSize, float loadFactor) {
         return (int) Math.ceil(expectedSize / loadFactor);
     }
 }
